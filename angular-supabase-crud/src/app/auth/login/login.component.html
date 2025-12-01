@@ -1,0 +1,95 @@
+<div class="auth-container">
+  <div class="auth-bg"></div>
+  
+  <div class="auth-content">
+    <div class="auth-card card">
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="logo-icon">
+          <mat-icon>login</mat-icon>
+        </div>
+        <h1>Bem-vindo de volta</h1>
+        <p class="subtitle">Acesse sua conta para continuar</p>
+      </div>
+
+      <!-- Form -->
+      <form (ngSubmit)="onLogin()" class="auth-form">
+        <!-- Email Field -->
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              placeholder="seu@email.com"
+              required
+              [disabled]="loading"
+            />
+            <mat-icon matPrefix class="prefix-icon">mail</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Senha</mat-label>
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              [disabled]="loading"
+            />
+            <mat-icon matPrefix class="prefix-icon">lock</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hidePassword = !hidePassword"
+              [disabled]="loading"
+              class="toggle-password"
+            >
+              <mat-icon>{{
+                hidePassword ? "visibility_off" : "visibility"
+              }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          mat-raised-button
+          color="accent"
+          type="submit"
+          class="auth-button full-width"
+          [disabled]="loading"
+        >
+          <mat-spinner
+            *ngIf="loading"
+            diameter="20"
+            class="button-spinner"
+          ></mat-spinner>
+          <span *ngIf="!loading">
+            <mat-icon class="button-icon">login</mat-icon>
+            Entrar na Conta
+          </span>
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        <p class="footer-text">
+          Não tem uma conta? 
+          <a routerLink="/register" class="footer-link">
+            Criar conta
+            <mat-icon class="link-icon">arrow_forward</mat-icon>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
